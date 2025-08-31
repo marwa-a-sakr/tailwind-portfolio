@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Portifoio</title>
+  <link href="./src/output.css" rel="stylesheet">
+  <!-- script for dark and light mode -->
+  <script>
+    // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+    } else {
+        document.documentElement.classList.remove('dark')
+    }
+</script>
+</head>
+<body class="dark:bg-gray-800">
+  <!-- navbar -->
+  <nav class="mt-5 fixed w-full z-50">
+    <div>
+      <div class="antialiased bg-gray-100 dark-mode:bg-gray-900">
+      <div class="w-full text-gray-700 bg-gradient-to-r from-white to-gray-600 dark-mode:text-gray-200 dark-mode:bg-gray-800">
+        <div x-data="{ open: true }" class="flex flex-col max-w-screen-xl px-4 mx-auto md:items-center md:justify-between md:flex-row md:px-6 lg:px-8">
+          <div class="flex flex-row items-center justify-between p-4">
+            <a href="#" class="text-lg font-bold tracking-widest text-grey-900 uppercase rounded-lg dark-mode:text-white focus:outline-none focus:shadow-outline">Marwa Sakr</a>
+            <button class="rounded-lg md:hidden focus:outline-none focus:shadow-outline" @click="open = !open">
+              <svg fill="currentColor" viewBox="0 0 20 20" class="w-6 h-6">
+                <path x-show="!open" fill-rule="evenodd" d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM9 15a1 1 0 011-1h6a1 1 0 110 2h-6a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                <path x-show="open" fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+              </svg>
+            </button>
+          </div>
+          <nav :class="{'flex': open, 'hidden': !open}" class="flex-col flex-grow hidden pb-4 md:pb-0 md:flex md:justify-end md:flex-row">
+            <a class="px-4 py-2 mt-2 text-sm font-bold bg-transparent rounded-lg dark-mode:bg-transparent dark-mode:hover:bg-gray-600 dark-mode:focus:bg-gray-600 dark-mode:focus:text-white dark-mode:hover:text-white dark-mode:text-gray-200 md:mt-0 md:ml-4 hover:text-gray-900 focus:text-gray-900 hover:bg-gray-200 focus:bg-gray-200 focus:outline-none focus:shadow-outline" href="#home">Home</a>
+            <a class="px-4 py-2 mt-2 text-sm font-bold bg-transparent rounded-lg dark-mode:bg-transparent dark-mode:hover:bg-gray-600 dark-mode:focus:bg-gray-600 dark-mode:focus:text-white dark-mode:hover:text-white dark-mode:text-gray-200 md:mt-0 md:ml-4 hover:text-gray-900 focus:text-gray-900 hover:bg-gray-200 focus:bg-gray-200 focus:outline-none focus:shadow-outline" href="#about">About</a>
+            <a class="px-4 py-2 mt-2 text-sm font-bold bg-transparent rounded-lg dark-mode:bg-transparent dark-mode:hover:bg-gray-600 dark-mode:focus:bg-gray-600 dark-mode:focus:text-white dark-mode:hover:text-white dark-mode:text-gray-200 md:mt-0 md:ml-4 hover:text-gray-900 focus:text-gray-900 hover:bg-gray-200 focus:bg-gray-200 focus:outline-none focus:shadow-outline" href="#service">service</a>
+            <a class="px-4 py-2 mt-2 text-sm font-bold bg-transparent rounded-lg dark-mode:bg-transparent dark-mode:hover:bg-gray-600 dark-mode:focus:bg-gray-600 dark-mode:focus:text-white dark-mode:hover:text-white dark-mode:text-gray-200 md:mt-0 md:ml-4 hover:text-gray-900 focus:text-gray-900 hover:bg-gray-200 focus:bg-gray-200 focus:outline-none focus:shadow-outline" href="#work">Work</a>
+            <a class="px-4 py-2 mt-2 text-sm font-bold bg-transparent rounded-lg dark-mode:bg-transparent dark-mode:hover:bg-gray-600 dark-mode:focus:bg-gray-600 dark-mode:focus:text-white dark-mode:hover:text-white dark-mode:text-gray-200 md:mt-0 md:ml-4 hover:text-gray-900 focus:text-gray-900 hover:bg-gray-200 focus:bg-gray-200 focus:outline-none focus:shadow-outline" href="#contact">Contact</a>
+            <!-- dark mode -->
+
+              <button id="theme-toggle" type="button" class="text-gray-900 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5">
+                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+            </button>
+           
+          </nav>
+        </div>
+      </div>
+    </div>
+    </div>
+  </nav>
+  <!-- section 1 home -->
+  <section id="home" class="dark:bg-gray-800 dark:text-white">
+    <div class="flex justify-between items-center h-screen">
+      <div class="home1">
+        <img class="absolute inset-0 ml-auto w-[920px] h-[780px] rounded-bl-[100px] object-cover object-center " src="image/domenico-loia-hGV2TfOh0ns-unsplash.jpg" alt="">
+        <!-- overlay on image -->
+        <div class="absolute inset-0 ml-auto w-[920px] h-[780px] rounded-bl-[100px] bg-gray-500 opacity-[0.6]"></div>
+      </div>
+
+      <div class="home2 container mx-auto home-data">
+        <div class="grid grid-cols-12 text-center lg:text-left">
+          <div class="relative flex flex-col bg-clip-border text-gray-700 col-span-full rounded-xl border border-gray-400 bg-white/90 p-8 shadow-lg shadow-black/10 backdrop-blur-sm backdrop-saturate-200 xl:col-span-7">
+            <h1 class="text-5xl font-bold mb-5">Marwa Sakr Portifolio</h1>
+            <h3 class="text-3xl font-semibold mb-5">I am <span class="bg-linear-to-r from-pink-500 to-violet-500 bg-clip-text text-3xl font-extrabold text-transparent"></span></h3>
+            <p class="mb-5 text-xl">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum sint veniam totam at unde exercitationem facilis amet a quis beatae.</p>
+            <a href="#about"><button class="rounded-xl bg-linear-to-r from-pink-500 to-violet-500 text-white text-2xl p-5 md:w-1/4 md:mx-auto lg:ml-0 sm:w-full">About Me</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- section 2 about -->
+  <section id="about" class="mt-40 overflow-hidden flex flex-wrap justify-around items-center dark:bg-gray-800">
+    <div class="w-full lg:w-2/5">
+      <div class="relative mt-0 ml-9">
+        <img src="image/marwa.jpg" alt="marwa" class="About_img rounded-full w-96 h-96 about-img">
+        <span class="absolute top-0 w-96 h-96 border-l-8 border-r-8 border-pink-700 rounded-full animate-span-slow"></span>
+      </div>
+    </div>
+    <div class="w-full lg:w-3/5 mx-5 lg:mx-0 about-data">
+      <h1 class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent mt-10 font-bold text-5xl sm:mb-5 ">About</h1>
+      <p class="text-gray-900 font-medium text-lg md:text-xl leading-relaxed m-6 dark:text-white">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Expedita obcaecati in nemo impedit beatae officiis fuga maiores rem, tempora culpa enim mollitia, magnam iste quo! Molestiae, delectus itaque qui nemo voluptas nisi ut, adipisci beatae explicabo fugit dicta commodi minus.</p>
+      <ul>
+        <li class="text-xl text-gray-900 mb-3 dark:text-white"><strong class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent text-2xl">Name: </strong>Marwa Ahmed Sakr</li>
+        <li class="text-xl text-gray-900 mb-3 dark:text-white"><strong class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent text-2xl">Email: </strong>marwa.sakr123@gmail.com</li>
+         <li class="text-xl text-gray-900 mb-3 dark:text-white"><strong class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent text-2xl">Phone: </strong>01025796507</li>
+          <li class="text-xl text-gray-900 mb-3 dark:text-white"><strong class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent text-2xl">Birthday: </strong>5/6/1993</li>
+          <li class="text-xl text-gray-900 mb-3 dark:text-white"><strong class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent text-2xl">Degree: </strong>Bachelor of Computer Science</li>
+      </ul>
+      <a href="./marwa sakr cv.pdf" target="_blank" download><button class="rounded-xl bg-linear-to-r from-pink-500 to-violet-500 text-white text-lg p-3 mb-5 md:w-1/4 md:mx-auto lg:ml-0 sm:w-full hover:bg-white hover:bg-gradient-to-r hover:from-pink-500 hover:to-violet-500 hover:bg-clip-text hover:text-transparent hover:text-lg hover:font-bold">Download CV</button></a>
+    </div>
+  </section>
+  <!-- section 3 service -->
+  <section id="service" class="py-8 bg-gradient-to-r from-white to-gray-200 dark:bg-gradient-to-r dark:from-gray-400 dark:to-gray-900">
+    <h1 class="text-center bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent mb-10 font-bold text-5xl sm:mb-5">Service</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto service-data"> 
+
+      <div class="bg-gradient-to-r  from-pink-500 to-violet-500 p-4 rounded-2xl text-center text-white transition delay-75 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110">
+        <img src="./image/bootstap.png" class="w-12 mx-auto mb-4" alt="bootstrap">
+        <h3 class="text-xl font-semibold mb-2 mx-auto">bootstrap</h3>
+        <p class=" font-semibold text-lg my-3">Responsive website by Html, CSS, Bootsrap </p>
+      </div>
+
+      <div class="bg-gradient-to-r from-pink-500 to-violet-500 p-4 rounded-2xl text-center text-white transition delay-75 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110">
+        <img src="./image/react.jpg" class="w-12 mx-auto mb-4" alt="bootstrap">
+        <h3 class="text-xl font-semibold mb-2 mx-auto">React</h3>
+        <p class=" font-semibold text-lg my-3">Responsive website by Html, CSS, Bootsrap and react</p>
+      </div>
+
+      <div class="bg-gradient-to-r from-pink-500 to-violet-500 p-4 rounded-2xl text-center text-white transition delay-75 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110">
+        <img src="./image/png-transparent-tailwind-css-hd-logo.png" class="w-12 mx-auto mb-4" alt="bootstrap">
+        <h3 class="text-xl font-semibold mb-2 mx-auto">Tailwind</h3>
+        <p class=" font-semibold text-lg my-3">Responsive website by Html, CSS, tailwind </p>
+      </div>
+
+      <div class="bg-gradient-to-r from-pink-500 to-violet-500 p-4 rounded-2xl text-center text-white transition delay-75 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110">
+        <img src="./image/sass.png" class="w-12 mx-auto mb-4" alt="bootstrap">
+        <h3 class="text-xl font-semibold mb-2 mx-auto">Sass</h3>
+        <p class=" font-semibold text-lg my-3">Responsive website by Html, CSS, Sass </p>
+      </div>
+
+      
+    </div>  
+     
+  </section>
+  <!-- section 4 work -->
+  <section id="work" class="mt-8 dark:bg-gray-800">
+    <h1 class="text-center bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent mb-16 pb-8 font-bold text-5xl ">My Work</h1>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto work-data">
+      <!-- card1 -->
+      <div class="mb-8 relative flex flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-md transition delay-75 duration-300 ease-in-out hover:-translate-y-2 hover:scale-120">
+        <div class="relative mx-4 -mt-6 h-56 overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border text-white shadow-lg shadow-blue-gray-500/40">
+          <img src="./image/proj1.png" alt="img-blur-shadow" layout="fill" class="h-full"/>
+        </div>
+        <div class="p-6">
+          <h5 class="mb-2 block font-sans text-xl font-semibold leading-snug tracking-normal text-blue-gray-900 antialiased">Family Backery</h5>
+          <p class="block font-sans text-base font-light leading-relaxed text-inherit antialiased">Responsive website build by html, CSS, bootstrap</p>
+        </div>
+        <div class="p-6 pt-0">
+          <button class="select-none rounded-lg bg-pink-500 py-3 px-6 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-ripple-light="true">Perivew</button>
+        </div>
+      </div>
+
+      <!-- card2 -->
+      <div class="mb-8 relative flex flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-md transition delay-75 duration-300 ease-in-out hover:-translate-y-2 hover:scale-120">
+        <div class="relative mx-4 -mt-6 h-56 overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border text-white shadow-lg shadow-blue-gray-500/40">
+          <img src="./image/marwa bootstrap portifolio.png" alt="img-blur-shadow" layout="fill" class="h-full"/>
+        </div>
+        <div class="p-6">
+          <h5 class="mb-2 block font-sans text-xl font-semibold leading-snug tracking-normal text-blue-gray-900 antialiased">Marwa Potifolio</h5>
+          <p class="block font-sans text-base font-light leading-relaxed text-inherit antialiased">Responsive website build by html, CSS, bootstrap</p>
+        </div>
+        <div class="p-6 pt-0">
+          <button class="select-none rounded-lg bg-pink-500 py-3 px-6 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-ripple-light="true">Perivew</button>
+        </div>
+      </div>
+
+      <!-- card3 -->
+      <div class="mb-8 relative flex flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-md transition delay-75 duration-300 ease-in-out hover:-translate-y-2 hover:scale-120">
+        <div class="relative mx-4 -mt-6 h-56 overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border text-white shadow-lg shadow-blue-gray-500/40">
+          <img src="./image/proj1.png" alt="img-blur-shadow" layout="fill"/>
+        </div>
+        <div class="p-6">
+          <h5 class="mb-2 block font-sans text-xl font-semibold leading-snug tracking-normal text-blue-gray-900 antialiased">React Project</h5>
+          <p class="block font-sans text-base font-light leading-relaxed text-inherit antialiased">Responsive website build by html, CSS, bootstrap and Reatc</p>
+        </div>
+        <div class="p-6 pt-0">
+          <button class="select-none rounded-lg bg-pink-500 py-3 px-6 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-ripple-light="true">Perivew</button>
+        </div>
+      </div>
+
+      <!-- card4 -->
+      <div class="mb-8 relative flex flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-md transition delay-75 duration-300 ease-in-out hover:-translate-y-2 hover:scale-120">
+        <div class="relative mx-4 -mt-6 h-56 overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border text-white shadow-lg shadow-blue-gray-500/40">
+          <img src="./image/proj1.png" alt="img-blur-shadow" layout="fill"/>
+        </div>
+        <div class="p-6">
+          <h5 class="mb-2 block font-sans text-xl font-semibold leading-snug tracking-normal text-blue-gray-900 antialiased">Family Backery</h5>
+          <p class="block font-sans text-base font-light leading-relaxed text-inherit antialiased">Responsive website build by html, CSS, bootstrap</p>
+        </div>
+        <div class="p-6 pt-0">
+          <button class="select-none rounded-lg bg-pink-500 py-3 px-6 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button" data-ripple-light="true">Perivew</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- section 4 contact -->
+  <section id="contact" class="flex flex-wrap">
+    <div class="w-full md:w-1/2">
+      <img src="./image/contact-banner-img.svg" alt="" class="contact-img">
+    </div>
+    <div class="w-full md:w-1/2 contact-data">
+      <h1 class="bg-gradient-to-r from-pink-500 to-violet-500 bg-clip-text text-transparent mt-10 font-bold text-5xl sm:mb-5">Contact Me</h1>
+      <!-- component -->
+      <div class="flex items-center justify-center p-12">
+        <div class="mx-auto w-full max-w-[550px]">
+          <form id="contact-form">
+            <div class="mb-5">
+              <label for="name" class="mb-3 block text-base font-medium text-[#07074D]">
+                Full Name
+              </label>
+              <input type="text" name="name" id="name" placeholder="Full Name" class="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"/>
+            </div>
+            <div class="mb-5">
+              <label for="email" class="mb-3 block text-base font-medium text-[#07074D]">
+                Email Address
+              </label>
+              <input type="email" name="email" id="email" placeholder="example@domain.com" class="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"/>
+            </div>
+            <div class="mb-5">
+              <label for="subject" class="mb-3 block text-base font-medium text-[#07074D]">
+                Subject
+              </label>
+              <input type="text" name="subject" id="subject" placeholder="Enter your subject" class="w-full rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md" />
+            </div>
+            <div class="mb-5">
+              <label for="message" class="mb-3 block text-base font-medium text-[#07074D]">
+                Message
+              </label>
+              <textarea rows="4" name="message" id="message" placeholder="Type your message" class="w-full resize-none rounded-md border border-[#e0e0e0] bg-white py-3 px-6 text-base font-medium text-[#6B7280] outline-none focus:border-[#6A64F1] focus:shadow-md"></textarea>
+            </div>
+            <div>
+              <button type="submit" value="Send" class="hover:shadow-form rounded-md bg-[#6A64F1] py-3 px-8 text-base font-semibold text-white outline-none">
+                Submit
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- footer -->
+  <div class="mx-auto">
+
+    <footer class="p-4 bg-white shadow md:flex md:items-center md:justify-between md:p-6 dark:bg-gray-800 footer-data">
+      <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2025 <a href="" class="hover:underline" target="_blank">Marwa Sakr Portifolio</a>. All Rights Reserved.
+      </span>
+      <ul class="flex flex-wrap items-center mt-3 sm:mt-0">
+        <li>
+          <a href="#home" class="mr-4 text-sm text-gray-500 hover:underline md:mr-6 dark:text-gray-400">Home</a>
+        </li>
+        <li>
+          <a href="#about" class="mr-4 text-sm text-gray-500 hover:underline md:mr-6 dark:text-gray-400">about</a>
+        </li>
+        <li>
+          <a href="#service" class="mr-4 text-sm text-gray-500 hover:underline md:mr-6 dark:text-gray-400">Service</a>
+        </li>
+        <li>
+          <a href="#work" class="mr-4 text-sm text-gray-500 hover:underline md:mr-6 dark:text-gray-400">Work</a>
+        </li>
+        <li>
+          <a href="#contact" class="text-sm text-gray-500 hover:underline dark:text-gray-400">Contact</a>
+        </li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- scroll up button -->
+   <a id="scroll-up" class="bg-pink-500 p-4 rounded-2xl w-[50px] h-[50px] fixed -bottom-1/2 right-4 shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none hover:translate-y-1 duration-300"><img class="mx-auto" src="./image/up-arrow-svgrepo-com.svg" width="40" height="40" alt=""></a>
+
+
+  <!-- scrollReveal -->
+   <script src="./javascript/scrollreveal.min.js"></script>
+  <!--cdn of emailjs conact  -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <!-- for navbar -->
+  <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+  <!-- card script -->
+   <script src="https://unpkg.com/@material-tailwind/html@latest/scripts/ripple.js"></script>
+  <!-- my script -->
+   <script src="./javascript/script.js"></script>
+</body>
+</html>

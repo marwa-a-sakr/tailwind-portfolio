@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.home2 h3 span::after{
+    content: "|";
+    animation-name: flexText;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+}
+@keyframes flexText {
+    0% {content: "|";}
+    5% {content: "F|";}
+    10% {content: "Fu|";}
+    15% {content: "Ful|";}
+    20% {content: "Full|";}
+    25% {content: "Full |";}
+    30% {content: "Full s|";}
+    35% {content: "Full st|";}
+    40% {content: "Full sta|";}
+    45% {content: "Full stac|";}
+    50% {content: "Full stack|";}
+    55% {content: "Full stac|";}
+    60% {content: "Full sta|";}
+    65% {content: "Full st|";}
+    70% {content: "Full s|";}
+    75% {content: "Full |";}
+    80% {content: "Full|";}
+    85% {content: "Ful|";}
+    90% {content: "Fu|";}
+    95% {content: "F";}
+    100% {content: "|";}
+}
+
+.animate-span-slow{
+    animation: span-slow 4s  linear infinite;
+}
+@keyframes span-slow {
+    0%{
+        transform: rotate(0deg);
+}
+    100%{
+                transform: rotate(360deg);
+}
+}
+
